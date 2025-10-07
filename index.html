@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Albert M. Gerona - Portfolio</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        @keyframes gradientShift {
+            0% {
+                background-position: 0% 50%;
+            }
+            50% {
+                background-position: 100% 50%;
+            }
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+
+        @keyframes wave {
+            0%, 100% {
+                transform: translateY(0px);
+            }
+            50% {
+                transform: translateY(-15px);
+            }
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+                text-shadow: 0 0 20px rgba(77, 166, 255, 0.3);
+            }
+            50% {
+                transform: scale(1.02);
+                text-shadow: 0 0 30px rgba(77, 166, 255, 0.6);
+            }
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0px);
+            }
+            33% {
+                transform: translateY(-8px);
+            }
+            66% {
+                transform: translateY(-4px);
+            }
+        }
+
+        @keyframes sparkle {
+            0%, 100% {
+                opacity: 0;
+                transform: scale(0) rotate(0deg);
+            }
+            50% {
+                opacity: 1;
+                transform: scale(1) rotate(180deg);
+            }
+        }
+
+        @keyframes textGlow {
+            0%, 100% {
+                text-shadow: 0 0 20px rgba(77, 166, 255, 0.4);
+            }
+            50% {
+                text-shadow: 0 0 40px rgba(77, 166, 255, 0.8), 0 0 60px rgba(135, 206, 235, 0.6);
+            }
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            background: linear-gradient(-45deg, #1e3c72, #2a5298, #0066cc, #4da6ff);
+            background-size: 400% 400%;
+            animation: gradientShift 8s ease infinite;
+            min-height: 100vh;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 20% 80%, rgba(77, 166, 255, 0.1) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 20%, rgba(135, 206, 235, 0.1) 0%, transparent 50%);
+            pointer-events: none;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .top-nav {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav-container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            justify-content: center;
+        }
+
+        .nav-menu li {
+            margin: 0;
+        }
+
+        .nav-menu a {
+            display: block;
+            padding: 15px 25px;
+            text-decoration: none;
+            color: white;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            border-bottom: 3px solid transparent;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .nav-menu a::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.5s;
+        }
+
+        .nav-menu a:hover::before {
+            left: 100%;
+        }
+
+        .nav-menu a:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-bottom-color: #4da6ff;
+            transform: translateY(-2px);
+        }
+
+        .nav-menu a.active {
+            color: #4da6ff;
+            border-bottom-color: #4da6ff;
+            background: rgba(77, 166, 255, 0.1);
+        }
+
+        .main-content {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 100px 20px;
+            text-align: center;
+            position: relative;
+            min-height: 80vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .main-content::before {
+            content: '✨';
+            position: absolute;
+            top: 20%;
+            left: 10%;
+            font-size: 2em;
+            animation: sparkle 4s ease-in-out infinite;
+            animation-delay: 0s;
+        }
+
+        .main-content::after {
+            content: '💫';
+            position: absolute;
+            top: 30%;
+            right: 15%;
+            font-size: 1.5em;
+            animation: sparkle 4s ease-in-out infinite;
+            animation-delay: 2s;
+        }
+
+        .sparkle-1 {
+            position: absolute;
+            top: 60%;
+            left: 20%;
+            font-size: 1.2em;
+            animation: sparkle 3s ease-in-out infinite;
+            animation-delay: 1s;
+        }
+
+        .sparkle-2 {
+            position: absolute;
+            bottom: 20%;
+            right: 10%;
+            font-size: 1.8em;
+            animation: sparkle 5s ease-in-out infinite;
+            animation-delay: 3s;
+        }
+
+        h1 {
+            font-size: 4em;
+            color: white;
+            margin-bottom: 20px;
+            animation: pulse 4s ease-in-out infinite, wave 6s ease-in-out infinite;
+            background: linear-gradient(45deg, #4da6ff, #87ceeb, #ffffff, #4da6ff);
+            background-size: 300% 300%;
+            animation: gradientShift 3s ease infinite, pulse 4s ease-in-out infinite, wave 6s ease-in-out infinite;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            position: relative;
+            z-index: 2;
+        }
+
+        .welcome-text {
+            font-size: 1.4em;
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 40px;
+            animation: float 5s ease-in-out infinite;
+            animation-delay: -1s;
+            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+            max-width: 600px;
+            line-height: 1.8;
+        }
+
+        .hero-section {
+            position: relative;
+            z-index: 2;
+        }
+
+        .cta-buttons {
+            margin-top: 40px;
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .cta-btn {
+            padding: 15px 30px;
+            background: linear-gradient(45deg, #4da6ff, #0066cc);
+            color: white;
+            text-decoration: none;
+            border-radius: 30px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(77, 166, 255, 0.3);
+            animation: float 4s ease-in-out infinite;
+        }
+
+        .cta-btn:nth-child(2) {
+            animation-delay: -2s;
+            background: linear-gradient(45deg, #87ceeb, #4da6ff);
+        }
+
+        .cta-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: left 0.5s;
+        }
+
+        .cta-btn:hover::before {
+            left: 100%;
+        }
+
+        .cta-btn:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 6px 25px rgba(77, 166, 255, 0.4);
+        }
+
+        .tech-highlight {
+            margin-top: 60px;
+            padding: 30px;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(15px);
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            animation: float 7s ease-in-out infinite;
+            animation-delay: -3s;
+        }
+
+        .tech-highlight h3 {
+            color: #87ceeb;
+            margin-bottom: 15px;
+            font-size: 1.3em;
+            animation: textGlow 3s ease-in-out infinite;
+        }
+
+        .tech-list {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .tech-item {
+            background: rgba(77, 166, 255, 0.1);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 15px;
+            font-size: 0.9em;
+            border: 1px solid rgba(77, 166, 255, 0.3);
+            transition: all 0.3s ease;
+            animation: pulse 5s ease-in-out infinite;
+        }
+
+        .tech-item:nth-child(odd) {
+            animation-delay: -1s;
+        }
+
+        .tech-item:hover {
+            background: rgba(77, 166, 255, 0.2);
+            transform: scale(1.1);
+            box-shadow: 0 0 15px rgba(77, 166, 255, 0.4);
+        }
+
+        @media (max-width: 768px) {
+            .nav-menu {
+                flex-wrap: wrap;
+            }
+
+            .nav-menu a {
+                padding: 12px 15px;
+                font-size: 14px;
+            }
+
+            h1 {
+                font-size: 2.5em;
+            }
+
+            .welcome-text {
+                font-size: 1.1em;
+            }
+
+            .main-content {
+                padding: 60px 20px;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .tech-list {
+                gap: 10px;
+            }
+
+            .tech-item {
+                font-size: 0.8em;
+                padding: 6px 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="top-nav">
+        <div class="nav-container">
+            <ul class="nav-menu">
+                <li><a href="index.html" class="active">Home</a></li>
+                <li><a href="resume.html">Resume</a></li>
+                <li><a href="projects.html">Projects</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="main-content">
+        <div class="sparkle-1">⭐</div>
+        <div class="sparkle-2">✨</div>
+        
+        <div class="hero-section">
+            <h1>Welcome to My Portfolio</h1>
+            <p class="welcome-text">I'm Albert Gerona, a Infomation System student Enthusiastic and goal-driven college student dedicated to learning, growth, and making a positive impact through leadership and service.and passionate about technology and innovation. Exploring the endless possibilities of code and creating digital solutions that make a difference.</p>
+            
+            <div class="cta-buttons">
+                <a href="projects.html" class="cta-btn">View My Work</a>
+                <a href="contact.html" class="cta-btn">Get In Touch</a>
+            </div>
+        </div>
+
+        <div class="tech-highlight">
+            <h3>Technologies I Love</h3>
+            <div class="tech-list">
+                <span class="tech-item">JavaScript</span>
+                <span class="tech-item">Python</span>
+                <span class="tech-item">React</span>
+                <span class="tech-item">Node.js</span>
+                <span class="tech-item">HTML/CSS</span>
+                <span class="tech-item">SQL</span>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

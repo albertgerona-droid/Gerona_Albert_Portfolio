@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Projects - John Mark Gabrentina</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        @keyframes gradientShift {
+            0% {
+                background-position: 0% 50%;
+            }
+            50% {
+                background-position: 100% 50%;
+            }
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+
+        @keyframes wave {
+            0%, 100% {
+                transform: translateY(0px);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0px) rotate(0deg);
+            }
+            33% {
+                transform: translateY(-15px) rotate(1deg);
+            }
+            66% {
+                transform: translateY(-5px) rotate(-1deg);
+            }
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+                box-shadow: 0 5px 20px rgba(77, 166, 255, 0.2);
+            }
+            50% {
+                transform: scale(1.02);
+                box-shadow: 0 10px 30px rgba(77, 166, 255, 0.4);
+            }
+        }
+
+        @keyframes slideIn {
+            0% {
+                opacity: 0;
+                transform: translateX(-30px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes glow {
+            0%, 100% {
+                box-shadow: 0 0 5px rgba(77, 166, 255, 0.3);
+            }
+            50% {
+                box-shadow: 0 0 20px rgba(77, 166, 255, 0.8), 0 0 30px rgba(135, 206, 235, 0.4);
+            }
+        }
+
+        @keyframes borderFlow {
+            0% {
+                border-image-source: linear-gradient(45deg, #4da6ff, #87ceeb, #0066cc);
+            }
+            50% {
+                border-image-source: linear-gradient(45deg, #87ceeb, #0066cc, #4da6ff);
+            }
+            100% {
+                border-image-source: linear-gradient(45deg, #4da6ff, #87ceeb, #0066cc);
+            }
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            background: linear-gradient(-45deg, #1e3c72, #2a5298, #0066cc, #4da6ff);
+            background-size: 400% 400%;
+            animation: gradientShift 8s ease infinite;
+            min-height: 100vh;
+        }
+
+        .top-nav {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav-container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            justify-content: center;
+        }
+
+        .nav-menu li {
+            margin: 0;
+        }
+
+        .nav-menu a {
+            display: block;
+            padding: 15px 25px;
+            text-decoration: none;
+            color: white;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            border-bottom: 3px solid transparent;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .nav-menu a::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.5s;
+        }
+
+        .nav-menu a:hover::before {
+            left: 100%;
+        }
+
+        .nav-menu a:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-bottom-color: #4da6ff;
+            transform: translateY(-2px);
+        }
+
+        .nav-menu a.active {
+            color: #4da6ff;
+            border-bottom-color: #4da6ff;
+            background: rgba(77, 166, 255, 0.1);
+        }
+
+        .main-content {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        h1 {
+            font-size: 2.5em;
+            color: white;
+            margin-bottom: 30px;
+            text-align: center;
+            animation: wave 3s ease-in-out infinite;
+            text-shadow: 0 0 20px rgba(77, 166, 255, 0.5);
+            background: linear-gradient(45deg, #4da6ff, #87ceeb, #ffffff, #4da6ff);
+            background-size: 300% 300%;
+            animation: gradientShift 4s ease infinite, wave 3s ease-in-out infinite;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .project-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        .project-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            padding: 25px;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: all 0.3s ease;
+            animation: float 6s ease-in-out infinite;
+            position: relative;
+            overflow: hidden;
+            opacity: 0;
+            animation: slideIn 0.8s ease forwards, float 6s ease-in-out infinite;
+        }
+
+        .project-card::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: linear-gradient(45deg, #4da6ff, #87ceeb, #0066cc, #4da6ff);
+            background-size: 300% 300%;
+            animation: gradientShift 3s ease infinite;
+            border-radius: 22px;
+            z-index: -1;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .project-card:hover::before {
+            opacity: 1;
+        }
+
+        .project-card:nth-child(1) {
+            animation-delay: 0.2s, 0s;
+        }
+
+        .project-card:nth-child(2) {
+            animation-delay: 0.4s, -2s;
+        }
+
+        .project-card:nth-child(3) {
+            animation-delay: 0.6s, -4s;
+        }
+
+        .project-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            animation: pulse 2s infinite, float 6s ease-in-out infinite;
+        }
+
+        .project-card h3 {
+            margin: 0 0 15px 0;
+            color: white;
+            font-size: 1.3em;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+            position: relative;
+        }
+
+        .project-card h3::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, #4da6ff, #87ceeb);
+            transition: width 0.3s ease;
+        }
+
+        .project-card:hover h3::after {
+            width: 100%;
+        }
+
+        .project-card p {
+            color: rgba(255, 255, 255, 0.9);
+            line-height: 1.6;
+            margin-bottom: 15px;
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+        }
+
+        .project-tech {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 15px;
+        }
+
+        .tech-tag {
+            background: linear-gradient(45deg, #4da6ff, #0066cc);
+            color: white;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            animation: glow 3s ease-in-out infinite;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .tech-tag::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: left 0.5s;
+        }
+
+        .tech-tag:hover::before {
+            left: 100%;
+        }
+
+        .tech-tag:hover {
+            transform: scale(1.1);
+            background: linear-gradient(45deg, #5db3ff, #1a75cc);
+            box-shadow: 0 0 15px rgba(77, 166, 255, 0.5);
+        }
+
+        .tech-tag:nth-child(odd) {
+            animation-delay: -1s;
+        }
+
+        .project-showcase {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(15px);
+            padding: 30px;
+            border-radius: 20px;
+            margin-bottom: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            text-align: center;
+            animation: float 8s ease-in-out infinite;
+            animation-delay: -2s;
+        }
+
+        .project-showcase h2 {
+            color: #87ceeb;
+            margin-bottom: 15px;
+            font-size: 1.4em;
+            animation: pulse 4s ease-in-out infinite;
+        }
+
+        .project-showcase p {
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 1.1em;
+            line-height: 1.7;
+        }
+
+        @media (max-width: 768px) {
+            .nav-menu {
+                flex-wrap: wrap;
+            }
+
+            .nav-menu a {
+                padding: 12px 15px;
+                font-size: 14px;
+            }
+
+            h1 {
+                font-size: 2em;
+            }
+
+            .project-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .project-showcase {
+                padding: 20px;
+            }
+
+            .project-showcase h2 {
+                font-size: 1.2em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="top-nav">
+        <div class="nav-container">
+            <ul class="nav-menu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="resume.html">Resume</a></li>
+                <li><a href="projects.html" class="active">Projects</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="main-content">
+        <div class="project-showcase">
+            <h2>Crafting Digital Experiences</h2>
+            <p>Each project represents a journey of learning, creativity, and problem-solving. From concept to completion, I focus on creating meaningful solutions that combine functionality with beautiful design.</p>
+        </div>
+
+        <h1>My Projects</h1>
+
+        <div class="project-grid">
+            <div class="project-card">
+                <h3>🌟 Portfolio Website</h3>
+                <p>A responsive personal portfolio website showcasing my skills, projects, and experience. Built with modern web technologies and optimized for all devices. Features dynamic animations and an intuitive user interface.</p>
+                <div class="project-tech">
+                    <span class="tech-tag">HTML5</span>
+                    <span class="tech-tag">CSS3</span>
+                    <span class="tech-tag">JavaScript</span>
+                    <span class="tech-tag">Responsive</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

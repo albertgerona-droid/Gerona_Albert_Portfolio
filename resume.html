@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resume - Abert M. Gerona</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        @keyframes gradientShift {
+            0% {
+                background-position: 0% 50%;
+            }
+            50% {
+                background-position: 100% 50%;
+            }
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0px);
+            }
+            33% {
+                transform: translateY(-10px);
+            }
+            66% {
+                transform: translateY(-5px);
+            }
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+                box-shadow: 0 5px 20px rgba(77, 166, 255, 0.2);
+            }
+            50% {
+                transform: scale(1.02);
+                box-shadow: 0 10px 30px rgba(77, 166, 255, 0.4);
+            }
+        }
+
+        @keyframes slideInLeft {
+            0% {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes slideInRight {
+            0% {
+                opacity: 0;
+                transform: translateX(50px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            0% {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes profileGlow {
+            0%, 100% {
+                box-shadow: 0 0 20px rgba(77, 166, 255, 0.3);
+            }
+            50% {
+                box-shadow: 0 0 40px rgba(77, 166, 255, 0.6), 0 0 60px rgba(135, 206, 235, 0.4);
+            }
+        }
+
+        @keyframes textShimmer {
+            0% {
+                background-position: -200% center;
+            }
+            100% {
+                background-position: 200% center;
+            }
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            background: linear-gradient(-45deg, #1e3c72, #2a5298, #0066cc, #4da6ff);
+            background-size: 400% 400%;
+            animation: gradientShift 8s ease infinite;
+            min-height: 100vh;
+        }
+
+        .profile-section {
+            display: flex;
+            gap: 30px;
+            padding: 40px 20px;
+            max-width: 800px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            margin-top: 20px;
+            animation: float 6s ease-in-out infinite;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .profile-section::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: linear-gradient(45deg, #4da6ff, #87ceeb, #0066cc, #4da6ff);
+            background-size: 300% 300%;
+            animation: gradientShift 3s ease infinite;
+            border-radius: 22px;
+            z-index: -1;
+        }
+
+        .profile-image {
+            flex: 0 0 200px;
+            animation: slideInLeft 1s ease forwards;
+        }
+
+        .profile-image img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            border-radius: 15px;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            animation: profileGlow 3s ease-in-out infinite;
+            transition: transform 0.3s ease;
+        }
+
+        .profile-image img:hover {
+            transform: scale(1.05);
+        }
+
+        .profile-info {
+            flex: 1;
+            padding: 10px;
+            animation: slideInRight 1s ease forwards;
+        }
+
+        .profile-info h2 {
+            margin-top: 0;
+            color: white;
+            font-size: 2em;
+            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+            background: linear-gradient(45deg, #4da6ff, #87ceeb, #ffffff);
+            background-size: 200% 200%;
+            animation: textShimmer 3s ease infinite;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .info-item {
+            margin: 15px 0;
+            font-size: 1.1em;
+            color: rgba(255, 255, 255, 0.9);
+            animation: fadeInUp 0.8s ease forwards;
+            opacity: 0;
+        }
+
+        .info-item:nth-child(2) { animation-delay: 0.2s; }
+        .info-item:nth-child(3) { animation-delay: 0.4s; }
+        .info-item:nth-child(4) { animation-delay: 0.6s; }
+
+        .info-label {
+            font-weight: bold;
+            color: #87ceeb;
+            display: inline-block;
+            width: 100px;
+            text-shadow: 0 0 10px rgba(135, 206, 235, 0.5);
+        }
+
+        .description {
+            margin-top: 20px;
+            line-height: 1.6;
+            color: rgba(255, 255, 255, 0.8);
+            text-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+            animation: fadeInUp 1s ease forwards;
+            animation-delay: 0.8s;
+            opacity: 0;
+        }
+
+        .sticky-nav {
+            position: sticky;
+            top: 0;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+            z-index: 100;
+            padding: 0;
+            margin-top: 30px;
+        }
+
+        .nav-container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            justify-content: center;
+        }
+
+        .nav-menu li {
+            margin: 0;
+        }
+
+        .nav-menu a {
+            display: block;
+            padding: 15px 25px;
+            text-decoration: none;
+            color: white;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            border-bottom: 3px solid transparent;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .nav-menu a::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.5s;
+        }
+
+        .nav-menu a:hover::before {
+            left: 100%;
+        }
+
+        .nav-menu a:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-bottom-color: #4da6ff;
+            transform: translateY(-2px);
+        }
+
+        .nav-menu a.active {
+            color: #4da6ff;
+            border-bottom-color: #4da6ff;
+            background: rgba(77, 166, 255, 0.1);
+        }
+
+        .content-section {
+            padding: 40px 20px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .content-section h2 {
+            color: white;
+            font-size: 2em;
+            margin-bottom: 30px;
+            text-align: center;
+            text-shadow: 0 0 20px rgba(77, 166, 255, 0.5);
+            background: linear-gradient(45deg, #4da6ff, #87ceeb, #ffffff, #4da6ff);
+            background-size: 300% 300%;
+            animation: gradientShift 4s ease infinite;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .resume-item {
+            margin-bottom: 30px;
+            padding: 25px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            border-radius: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: all 0.3s ease;
+            animation: float 7s ease-in-out infinite;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .resume-item::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background: linear-gradient(180deg, #4da6ff, #87ceeb, #0066cc);
+            background-size: 100% 300%;
+            animation: gradientShift 2s ease infinite;
+        }
+
+        .resume-item:nth-child(odd) {
+            animation-delay: -2s;
+        }
+
+        .resume-item:hover {
+            transform: translateY(-5px);
+            animation: pulse 2s infinite;
+        }
+
+        .resume-item h3 {
+            margin: 0 0 10px 0;
+            color: white;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+            position: relative;
+        }
+
+        .resume-item h3::after {
+            content: '';
+            position: absolute;
+            bottom: -3px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, #4da6ff, #87ceeb);
+            transition: width 0.3s ease;
+        }
+
+        .resume-item:hover h3::after {
+            width: 100%;
+        }
+
+        .resume-item p {
+            margin: 5px 0;
+            line-height: 1.6;
+            color: rgba(255, 255, 255, 0.9);
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+        }
+
+        .resume-item strong {
+            color: #87ceeb;
+            text-shadow: 0 0 10px rgba(135, 206, 235, 0.3);
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .skill-category {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            padding: 25px;
+            border-radius: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: all 0.3s ease;
+            animation: float 6s ease-in-out infinite;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .skill-category::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background: linear-gradient(180deg, #4da6ff, #87ceeb, #0066cc);
+            background-size: 100% 300%;
+            animation: gradientShift 2s ease infinite;
+        }
+
+        .skill-category:nth-child(2) {
+            animation-delay: -3s;
+        }
+
+        .skill-category:hover {
+            transform: translateY(-5px);
+            animation: pulse 2s infinite;
+        }
+
+        .skill-category h4 {
+            margin: 0 0 15px 0;
+            color: white;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .skill-category ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .skill-category li {
+            padding: 8px 0;
+            color: rgba(255, 255, 255, 0.8);
+            transition: all 0.3s ease;
+            position: relative;
+            cursor: pointer;
+        }
+
+        .skill-category li::before {
+            content: '▶';
+            margin-right: 8px;
+            color: #4da6ff;
+            font-size: 0.8em;
+            transition: transform 0.3s ease;
+        }
+
+        .skill-category li:hover {
+            color: #87ceeb;
+            transform: translateX(5px);
+            text-shadow: 0 0 10px rgba(135, 206, 235, 0.5);
+        }
+
+        .skill-category li:hover::before {
+            transform: scale(1.3);
+        }
+
+        @media (max-width: 768px) {
+            .profile-section {
+                flex-direction: column;
+                text-align: center;
+                padding: 30px 15px;
+            }
+
+            .profile-image {
+                flex: none;
+                align-self: center;
+            }
+
+            .nav-menu {
+                flex-wrap: wrap;
+            }
+
+            .nav-menu a {
+                padding: 12px 15px;
+                font-size: 14px;
+            }
+
+            .content-section h2 {
+                font-size: 1.6em;
+            }
+
+            .skills-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <section class="profile-section">
+        <div class="profile-image">
+            <img src="image.jpg" alt="Albert Gerona">
+        </div>
+
+        <div class="profile-info">
+            <h2>Albert Gerona</h2>
+
+            <div class="info-item">
+                <span class="info-label">Age:</span>
+                <span>22</span>
+            </div>
+
+            <div class="info-item">
+                <span class="info-label">Address:</span>
+                <span>Bulan Sorsogon City, Philippines</span>
+            </div>
+
+            <div class="info-item">
+                <span class="info-label">Course:</span>
+                <span>Bachelor of Science in Information System</span>
+            </div>
+
+            <div class="description">
+                <strong>Description:</strong><br>
+                Passionate Information System student and  active SK Councilor committed to youth empowerment and community development. Demonstrates strong leadership, teamwork, and organizational skills through planning and implementing local programs, promoting civic engagement, and managing youth-oriented projects. Balances academic excellence with public service responsibilities.
+.
+            </div>
+        </div>
+    </section>
+
+    <nav class="sticky-nav">
+        <div class="nav-container">
+            <ul class="nav-menu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="resume.html" class="active">Resume</a></li>
+                <li><a href="projects.html">Projects</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <section class="content-section">
+        <h2>🎓 Education</h2>
+        <div class="resume-item">
+            <h3>Bachelor of Science in Information System</h3>
+            <p><strong>Sorsogon State University</strong> | 2022 - Present</p>
+            <p>Currently pursuing a degree in Information System with focus on software development, algorithms, data structures, and emerging technologies. Maintaining excellent academic standing while actively participating in coding competitions and tech workshops.</p>
+        </div>
+
+        <div class="resume-item">
+            <h3>Senior High School - MARITIME Track</h3>
+            <p><strong>Local High School</strong> | 2019 - 2021</p>
+            <p>Completed Science, Technology, and Mathematics track with focus on advanced mathematics, physics, and Maritime safety and engenering.</p>
+        </div>
+    </section>
+
+    <section class="content-section">
+        <h2>💼 Experience</h2>
+        <div class="resume-item">
+            <h3>Sangguniang kabataan Councilor</h3>
+            <p><strong>Sk Councilor</strong> | 2023 - Present</p>
+            <p>"An SK Councilor dedicated to serving the youth while pursuing excellence as a college student."
+.</p>
+            </div>
+    </section>
+</body>
+</html>
